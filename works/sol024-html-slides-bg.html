@@ -192,6 +192,15 @@
     }
     /* このテンプレのチップは直角 */
     table.spec .chip { border-radius: 0; }
+    table.spec td a {
+      color: var(--color-charcoal);
+      font-weight: 600;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    table.spec td a:hover {
+      text-decoration: none;
+    }
 
     /* ===== おわりに+リンク ===== */
     .slab .link-list { max-width: 460px; }
@@ -323,6 +332,10 @@
         <h3 class="sub-heading">仕様</h3>
         <table class="spec">
           <tbody>
+            <tr>
+              <th>対象データ</th>
+              <td>『中小企業のAI等の利活用に係る実態調査』（2026年3月・独立行政法人中小企業基盤整備機構／全国の中小企業10,000社対象・有効回答1,668社）<br><a href="https://www.smrj.go.jp/research_case/questionnaire/fbrion0000002pjw-att/202603_AI_point.pdf" target="_blank" rel="noopener">元データ（PDF）を見る ↗</a></td>
+            </tr>
             <tr>
               <th>技術スタック</th>
               <td>
