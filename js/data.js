@@ -32,7 +32,7 @@ export const cards = [
     id: "sol025",
     category: "solution",
     size: "s",
-    href: "works/sol025-manual-builder-doc.html",
+    href: "works/sol025-manual-builder.html",
     ja: { title: "動画から画像付きマニュアルを半自動作成する3ステップ（ドキュメント版）" },
     en: { title: "3-Step Semi-Automated Video-to-Manual Workflow (Document Edition)" },
   },
