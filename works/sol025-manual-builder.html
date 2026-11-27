@@ -10,8 +10,8 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>動画から画像付きマニュアルを半自動作成する3ステップ（ドキュメント版） | 深森呼吸</title>
-  <meta name="description" content="操作画面の録画動画から、赤枠注釈入りのスクリーンショット付き作業マニュアル（Word・Googleドキュメント）を半自動作成する仕組みの紹介と仕様。ブラウザ版Geminiのスキル機能と完全ローカルHTMLツール『FrameSnap』による3ステップ構成です。">
+  <title>動画から画像付きマニュアルを半自動作成する3ステップ | 深森呼吸</title>
+  <meta name="description" content="操作画面の録画動画から、赤枠注釈入りのスクリーンショット付き作業マニュアル（Word・Googleドキュメント／PowerPoint・Googleスライド）を半自動作成する仕組みの紹介と仕様。独自に作成したGeminiスキルと自作ローカルHTMLツール『FrameSnap』を組み合わせた3ステップ構成です。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;600;700;800&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -254,16 +254,6 @@
       .step-marker, .step-content { transition: none; }
     }
 
-    /* ===== UI/UX(縦線リスト) ===== */
-    .why {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 32px;
-    }
-    .why > div { border-left: 4px solid var(--color-black); padding-left: 22px; }
-    .why h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
-    .why p { font-size: 15.5px; margin: 0; }
-
     /* ===== 基本情報テーブル(概要セクションに統合) ===== */
     table.spec {
       width: 100%;
@@ -373,10 +363,10 @@
       <div class="inner">
         <div class="title-card">
           <p class="eyebrow">Solution</p>
-          <h1>動画から画像付きマニュアルを半自動作成する3ステップ（ドキュメント版）</h1>
+          <h1>動画から画像付きマニュアルを半自動作成する3ステップ</h1>
         </div>
 
-        <p class="lead">操作画面を録画した動画から、赤枠注釈入りのスクリーンショット付き作業マニュアル（Word・Googleドキュメント）を半自動作成する仕組みです。ブラウザ版Geminiのスキル機能と、PCのブラウザ内だけで完結するローカルHTMLツール『FrameSnap』の3ステップに分けることで、有料プランやAIエージェント（自律的に作業するAI）が使えない環境でも、安全かつ高精度にマニュアルを仕上げられます。</p>
+        <p class="lead">操作画面を録画した動画から、赤枠注釈入りのスクリーンショット付き作業マニュアル（Word・Googleドキュメント／PowerPoint・Googleスライド）を半自動作成する仕組みを設計・開発しました。独自に作成したGeminiスキルと、PCのブラウザ内だけで完結する自作HTMLツール『FrameSnap』を組み合わせた3ステップ構成により、有料プランやAIエージェント（自律的に作業するAI）が使えない環境でも、安全かつ高精度にマニュアルを仕上げられます。</p>
 
         <figure class="mock-pc" aria-label="ツールの操作デモ動画">
           <div class="mock-bar" aria-hidden="true">
@@ -398,7 +388,7 @@
         <div class="about-grid">
           <div class="about-card about-card--wide">
             <p class="about-label">Project</p>
-            <p class="project-name">動画から画像付きマニュアルを半自動作成する3ステップ（ドキュメント版）</p>
+            <p class="project-name">動画から画像付きマニュアルを半自動作成する3ステップ</p>
           </div>
           <div class="about-card">
             <p class="about-label">Date</p>
@@ -425,6 +415,7 @@
                   <span class="chip">manual-step1-video-analysis.zip（動画解析スキル）</span>
                   <span class="chip">manual-step2-frame-snap.html（FrameSnap）</span>
                   <span class="chip">manual-step3-word-builder.zip（Word生成スキル）</span>
+                  <span class="chip">manual-step3-pptx-python.zip（スライド生成スキル）</span>
                 </div>
               </td>
             </tr>
@@ -436,7 +427,7 @@
                   <span class="chip">HTML / CSS / JavaScript</span>
                   <span class="chip">Canvas API（ブラウザ内での静止画抽出・赤枠描画）</span>
                   <span class="chip">JSZip（ZIP一括圧縮ライブラリ）</span>
-                  <span class="chip">Python（Word生成・自動赤枠）</span>
+                  <span class="chip">Python（Word・PowerPoint生成・自動赤枠）</span>
                 </div>
               </td>
             </tr>
@@ -463,22 +454,22 @@
           <div class="cell">
             <span class="num en">01</span>
             <h3>専用ソフト・有料API不要</h3>
-            <p>個人の無料Geminiアカウントと配布ファイル3点だけで動作。特別な開発環境や有料の外部連携キー（APIキー）は一切不要です。</p>
+            <p>個人の無料Geminiアカウントと、登録用スキル・ローカルHTMLツールだけで動作。特別な開発環境や有料の外部連携キー（APIキー）は一切不要です。</p>
           </div>
           <div class="cell">
             <span class="num en">02</span>
-            <h3>画像抽出はPC内だけで完結</h3>
-            <p>ステップ2の『FrameSnap』はブラウザ内だけで静止画を切り出す完全ローカル設計。元動画や抽出画像が外部サーバーへ送信されません。</p>
+            <h3>安全＆無料枠を守るローカル分離</h3>
+            <p>ステップ2の『FrameSnap』はブラウザ内だけで静止画を切り出す完全ローカル設計。元動画や抽出画像が外部サーバーへ送信されません。重い切り出し・微調整をローカル側へ逃がすことでトークンも節約でき、必要に応じて画像をGeminiへ送らず手動で仕上げる運用も可能です。</p>
           </div>
           <div class="cell">
             <span class="num en">03</span>
-            <h3>無料枠を節約するローカル分離</h3>
-            <p>手間のかかるコマの切り出し・タイミングの微調整・手動赤枠をローカルツール側へ分離し、Geminiの計算量上限を消費せず調整できます。</p>
+            <h3>解凍不要・ZIPのまま迷わず導入</h3>
+            <p>Geminiに登録するスキルは、どれも同じファイル名（SKILL.md）にする決まりです。混同やコピペの手間をなくすため、用途別の名前を付けたZIPファイルのまま解凍せずアップロードできる形にしました。</p>
           </div>
           <div class="cell">
             <span class="num en">04</span>
-            <h3>Word・Googleドキュメント両対応</h3>
-            <p>最終出力は画像と赤枠入りのWord形式（.docx）。Googleドライブへ保存して変換すれば、そのままGoogleドキュメントとして編集・共有できます。</p>
+            <h3>ドキュメント・スライド両形式に対応</h3>
+            <p>ステップ3の仕上げ用スキルをWordとスライドの2種類用意。用途に応じて出力できます。Googleドライブへ保存して変換すれば、Googleドキュメント・Googleスライドとしてもそのまま編集・共有できます。</p>
           </div>
         </div>
       </div>
@@ -492,10 +483,10 @@
         <div class="feat">
           <div>
             <h3><span class="fnum en">1</span>動画解析＆時刻一覧の自動生成</h3>
-            <p>5分以内の操作動画を読み込むだけで、初心者向けの操作手順書と、ステップ2へそのまま貼り付けられる「タイムスタンプ一覧（MM:SS 作業名）」を出力します。動画に映っていない操作を推測で補わない安全ルール付きです。</p>
+            <p>5分以内の動画（Gemini無料プランの上限）を読み込むだけで、初心者向けの操作手順書と、ステップ2へそのまま貼り付けられるタイムスタンプ一覧を出力します。動画に映っていない操作を推測で補わない安全ルール付きです。</p>
           </div>
           <div>
-            <h3><span class="fnum en">2</span>ローカル一括抽出『FrameSnap』</h3>
+            <h3><span class="fnum en">2</span>スクショ一括抽出ツール『FrameSnap』</h3>
             <p>ステップ2専用の単一HTMLツールに元動画と時刻一覧を読み込むだけで、全手順のスクリーンショットを一括生成。PNG・JPEG・WebP形式に対応し、ZIP一括保存や個別連続ダウンロードで受け取れます。</p>
           </div>
           <div>
@@ -503,8 +494,8 @@
             <p>タイミングがわずかにズレた画像も、各カードの「-0.5秒」「+0.5秒」ボタンからファイル名や赤枠を引き継いだまま即撮り直し可能。画面上のマウスドラッグで白縁取り付きの赤枠も自由に描けます。</p>
           </div>
           <div>
-            <h3><span class="fnum en">4</span>AI自動赤枠＆Wordファイル統合</h3>
-            <p>ステップ3では手順書と画像を受け取り、Gemini内部のPython（プログラム実行機能）が「クリック・入力」など操作対象のある手順だけを見極めて自動赤枠を描画。「待つ」「確認する」等の手順は元画像のまま見出し直下へ配置します。</p>
+            <h3><span class="fnum en">4</span>AI自動赤枠＆ドキュメント・スライド統合</h3>
+            <p>ステップ3のスキルでは手順書と画像を受け取り、Gemini内部のPythonが操作対象のある手順を見極めて赤枠を自動で描画。見出し直下に画像を置くWord版と、左に画像・右に説明を並べた16:9スライド版を用途別に生成します（自動で赤枠が付かない箇所もステップ2で手動で補えます）。</p>
           </div>
         </div>
       </div>
@@ -520,53 +511,27 @@
             <span class="step-num en">01</span>
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
-              <h3>動画から手順書とタイムスタンプ一覧を作成（STEP 1）</h3>
-              <p>ブラウザ版GeminiでCanvas（編集用の作業領域）等をオフにし、5分以内の操作動画を添付して「@manual-step1-video-analysis」を実行。初心者向けの手順書とコピペ用の時刻一覧を出力します。</p>
+              <h3>動画から手順書とタイムスタンプ一覧を作成</h3>
+              <p>ブラウザ版GeminiでCanvas（編集用の作業領域）等をオフにし、5分以内の操作動画を添付して「@manual-step1-video-analysis」のスキルを実行。初心者向けの手順書とコピペ用の時刻一覧を出力します。</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num en">02</span>
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
-              <h3>『FrameSnap』でスクショを一括抽出・調整（STEP 2）</h3>
-              <p>PC上のローカルHTMLツール（manual-step2-frame-snap.html）に元動画と時刻一覧を読み込み、ブラウザ内だけで静止画を一括切り出し。必要に応じて±0.5秒の微調整や手動赤枠を加え、ZIPで保存します。</p>
+              <h3>『FrameSnap』でスクショを一括抽出・調整</h3>
+              <p>PC上のローカルHTMLツール『FrameSnap』に元動画と時刻一覧を読み込み、ブラウザ内だけで静止画を一括切り出し。必要に応じて±0.5秒の微調整や手動赤枠を加え、ZIPで保存します。</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num en">03</span>
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
-              <h3>自動赤枠を描画してWord／Googleドキュメントを完成（STEP 3）</h3>
-              <p>新しいチャットで「@manual-step3-word-builder」を呼び出し、手順書とスクショ画像を添付して送信。内部のPython実行環境が操作対象へ赤枠を描画し、各見出しのすぐ下に画像を配置したWord（.docx）を生成します。Googleドキュメントとして使いたい場合は、Googleドライブへ保存してメニューから「Googleドキュメントとして保存」を選ぶだけでそのまま変換できます。</p>
+              <h3>自動赤枠を描画してドキュメント／スライドを完成</h3>
+              <p>新しいチャットでWord用スキル「@manual-step3-word-builder」またはスライド用スキル「@manual-step3-pptx-python」を呼び出し、手順書とスクショ画像を添付して送信します（スライドは「ネイティブスライドではない」の一言でチャット内スライド作成機能の割り込みを防ぎ、Python実行へ切り替え）。出力されたWord／PowerPointは、Googleドライブ上でGoogleドキュメント／スライドへの変換や3ページ目への操作動画挿入も可能です。</p>
             </div>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- UI/UX -->
-    <section class="slab">
-      <div class="inner">
-        <div class="sec-label en">UI / UX</div>
-        <h2>使いやすさと運用の工夫</h2>
-        <div class="why">
-          <div>
-            <h3>解凍不要・ZIPのまま迷わずスキル登録</h3>
-            <p>Geminiのスキル仕様上、登録用ファイル名はどちらも厳密に「SKILL.md」に固定する必要があります。PC上で混同したり中身をコピペしたりする負担をなくすため、用途別の名前を付けたZIPのまま1クリックでアップロードできる構成にしました。</p>
-          </div>
-          <div>
-            <h3>赤枠の微調整とエラー時の安全設計</h3>
-            <p>AIの自動赤枠だけに頼るとわずかなズレでやり直しになりがちです。ステップ2のローカル画面で精密な時刻調整と手動赤枠を先に入れられるようにし、さらに描画エラー時は元画像のまま完了させる安全策も組み込みました。</p>
-          </div>
-          <div>
-            <h3>処理の境界線と安全運用ルールを明確化</h3>
-            <p>「ステップ2のみ完全ローカルで外部送信ゼロ」「ステップ1・3はGoogleのサーバーへ送信」という境界線を明確化。機密情報を含む動画を避けるルールや、画像をGeminiへ再送信したくない場合の直接貼り付けルートまで整備しています。</p>
-          </div>
-          <div>
-            <h3>2026年11月時点の最新仕様を検証して反映</h3>
-            <p>「スキル機能とCanvasの併用不可」「個人アカウントでのGemからスキルへの段階移行」「Word直接生成での画像差し込み不可」といった最新仕様を実機で検証し、現場で手が止まらない手順と代替策を確立しました。</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -576,8 +541,16 @@
         <div class="sec-label en">Links</div>
         <h2>もっと詳しく</h2>
         <div class="link-list">
+          <a class="cta" href="https://jnishina-co9.github.io/manual-builder/spec.html" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">SPEC</span>仕様書を見る(機能の詳細)</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
           <a class="cta" href="https://note.com/co9_note/n/n45021ac2da60" target="_blank" rel="noopener">
-            <span class="label"><span class="sub">NOTE</span>noteで紹介記事を読む</span>
+            <span class="label"><span class="sub">NOTE</span>noteで記事を読む(ドキュメント版)</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta" href="https://note.com/co9_note/n/nfb5c09c8cf2c" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">NOTE</span>noteで記事を読む(スライド版)</span>
             <span class="circle" aria-hidden="true">&#8594;</span>
           </a>
           <a class="cta cta--white" href="../about/contact.html">
