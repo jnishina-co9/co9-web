@@ -33,8 +33,8 @@ export const cards = [
     category: "solution",
     size: "s",
     href: "works/sol026-manual-builder-v2.html",
-    ja: { title: "【検証 第3弾】無料Gemini × 自作ツールでHTMLマニュアルを作成する2ステップ" },
-    en: { title: "Part 3: 2-Step HTML Manual Creation with Free Gemini & Custom Tool" },
+    ja: { title: "【検証 第3弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ" },
+    en: { title: "Part 3: 2-Step HTML & Word Manual Creation with Free Gemini & Custom Tool" },
   },
   {
     id: "sol025",
