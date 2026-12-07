@@ -41,7 +41,7 @@ export const cards = [
     category: "solution",
     size: "s",
     href: "works/sol025-manual-builder.html",
-    ja: { title: "【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPoint資料を作成する3ステップ" },
+    ja: { title: "【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPointマニュアルを作成する3ステップ" },
     en: { title: "Part 1 & 2: 3-Step Word & PowerPoint Manual Creation with Free Gemini & Custom Tool" },
   },
   {
