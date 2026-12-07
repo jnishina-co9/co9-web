@@ -29,6 +29,29 @@
 
 export const cards = [
   {
+    id: "col012",
+    category: "column",
+    size: "s",
+    href: "https://note.com/co9_note/n/n16030e42ac36",
+    popup: {
+      intro: [
+        "Googleの2026年11月の2度の公式アップデートに関する情報を、noteで紹介しています。",
+        "これまでの「AIの学習を止める場合、履歴の保存をオフにするしかない」という仕組みから、履歴の保存とAIの学習設定を、個別に管理できるようになりました。",
+        "嬉しい設定変更なので、未確認の方はぜひご一読ください。",
+      ],
+      links: [
+        {
+          sub: "NOTE",
+          label: "noteの記事を読む",
+          href: "https://note.com/co9_note/n/n16030e42ac36",
+          external: true,
+        },
+      ],
+    },
+    ja: { title: "【2026年11月】Gemini＆Google検索の「履歴は残して学習オフ」最新設定ガイド" },
+    en: { title: "Gemini & Google Search (Nov 2026): Keep History with AI Training Off" },
+  },
+  {
     id: "sol026",
     category: "solution",
     size: "s",
