@@ -29,12 +29,20 @@
 
 export const cards = [
   {
+    id: "sol026",
+    category: "solution",
+    size: "s",
+    href: "works/sol026-manual-builder-v2.html",
+    ja: { title: "【検証 第3弾】無料Gemini × 自作ツールでHTMLマニュアルを作成する2ステップ" },
+    en: { title: "Part 3: 2-Step HTML Manual Creation with Free Gemini & Custom Tool" },
+  },
+  {
     id: "sol025",
     category: "solution",
     size: "s",
     href: "works/sol025-manual-builder.html",
-    ja: { title: "動画から画像付きマニュアルを半自動作成する3ステップ" },
-    en: { title: "3-Step Semi-Automated Video-to-Manual Workflow" },
+    ja: { title: "【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPoint資料を作成する3ステップ" },
+    en: { title: "Part 1 & 2: 3-Step Word & PowerPoint Manual Creation with Free Gemini & Custom Tool" },
   },
   {
     id: "col011",

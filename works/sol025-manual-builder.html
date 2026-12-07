@@ -10,7 +10,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>動画から画像付きマニュアルを半自動作成する3ステップ | 深森呼吸</title>
+  <title>【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPoint資料を作成する3ステップ | 深森呼吸</title>
   <meta name="description" content="操作画面の録画動画から、赤枠付きのスクリーンショット入り作業マニュアル（Word／PowerPoint）を半自動作成する仕組みの紹介と仕様。独自のGeminiスキルと自作ローカルHTMLツール『FrameSnap』を組み合わせた3ステップ構成です。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,7 +363,7 @@
       <div class="inner">
         <div class="title-card">
           <p class="eyebrow">Solution</p>
-          <h1>動画から画像付きマニュアルを半自動作成する3ステップ</h1>
+          <h1>【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPoint資料を作成する3ステップ</h1>
         </div>
 
         <p class="lead">操作画面の録画動画から、赤枠付きのスクリーンショット入り作業マニュアル（Word／PowerPoint）を半自動作成する仕組みです。独自のGeminiスキルと、PCのブラウザ内だけで動く自作HTMLツール『FrameSnap』を3ステップに分け、有料プランやAIエージェント（自律的に作業を進めるAI）が使えない環境でも、実用的な品質で手順書を仕上げられるように設計しました。</p>
@@ -388,7 +388,7 @@
         <div class="about-grid">
           <div class="about-card about-card--wide">
             <p class="about-label">Project</p>
-            <p class="project-name">動画から画像付きマニュアルを半自動作成する3ステップ</p>
+            <p class="project-name">【検証 第1・2弾】無料Gemini × 自作ツールでWord、PowerPoint資料を作成する3ステップ</p>
           </div>
           <div class="about-card">
             <p class="about-label">Date</p>
@@ -437,7 +437,7 @@
             </tr>
             <tr>
               <th>制約・スコープ外</th>
-              <td>単一指示での完全自動生成は非対応（3ステップ分割が前提）</td>
+              <td>準備する動画は1ファイル最大2GB・精度安定のため30秒〜1分程度での撮影を推奨</td>
             </tr>
           </tbody>
         </table>
@@ -483,7 +483,7 @@
         <div class="feat">
           <div>
             <h3><span class="fnum en">1</span>動画解析とタイムスタンプ一覧の作成</h3>
-            <p>5分以内の動画（Gemini無料プランの上限）を渡すと、操作手順書と、ステップ2へそのまま貼れるタイムスタンプ（切り出し時刻）一覧を出力します。動画に映っていない操作を推測で補わない指示を組み込んでいるため、誤った手順が混ざりにくい設計です。</p>
+            <p>動画を渡すと、操作手順書と、ステップ2へそのまま貼れるタイムスタンプ（切り出し時刻）一覧を出力します。動画に映っていない操作を推測で補わない指示を組み込んでいるため、誤った手順が混ざりにくい設計です。</p>
           </div>
           <div>
             <h3><span class="fnum en">2</span>静止画抽出ツール『FrameSnap』</h3>
@@ -512,7 +512,7 @@
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
               <h3>動画から手順書とタイムスタンプ一覧を作成</h3>
-              <p>ブラウザ版GeminiでCanvas（文書・コードの編集機能）などをオフにし、5分以内の操作動画を添付して「@manual-step1-video-analysis」を実行します。手順書とコピペ用のタイムスタンプ一覧が出力されます。</p>
+              <p>ブラウザ版GeminiでCanvas（文書・コードの編集機能）などをオフにし、動画を添付して「@manual-step1-video-analysis」を実行します。手順書とコピペ用のタイムスタンプ一覧が出力されます。</p>
             </div>
           </li>
           <li class="step">
