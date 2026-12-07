@@ -276,6 +276,54 @@
     /* このテンプレのチップは直角 */
     table.spec .chip { border-radius: 0; }
 
+    /* ===== 比較セクション(Comparison) ===== */
+    .compare-lead {
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 0 0 32px;
+    }
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-white);
+      margin: 0 0 28px;
+    }
+    table.compare th,
+    table.compare td {
+      border: 1px solid var(--color-charcoal);
+      padding: 16px 20px;
+      font-size: 15.5px;
+      line-height: 1.8;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.compare thead th {
+      background: var(--color-bg);
+      font-weight: 700;
+      text-align: center;
+    }
+    table.compare thead th.compare-focus {
+      background: var(--color-black);
+      color: var(--color-white);
+    }
+    table.compare tbody th {
+      background: var(--color-bg);
+      font-weight: 700;
+      width: 22%;
+      white-space: nowrap;
+    }
+    table.compare td {
+      width: 39%;
+    }
+    .compare-note {
+      border-left: 3px solid var(--color-black);
+      padding: 4px 0 4px 20px;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.9;
+      margin: 0;
+    }
+
     /* ===== おわりに+リンク ===== */
     .slab .link-list { max-width: 460px; }
     /* このテンプレのCTAボタンは直角 */
@@ -338,6 +386,30 @@
       .mock-bar { padding: 9px 12px; }
       table.spec th, table.spec td { display: block; width: 100%; border-top: none; }
       table.spec tr:first-child th { border-top: 1px solid var(--color-charcoal); }
+      table.compare thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      table.compare tbody th,
+      table.compare tbody td {
+        display: block;
+        width: 100%;
+        border-top: none;
+      }
+      table.compare tbody tr:first-child th {
+        border-top: 1px solid var(--color-charcoal);
+      }
+      table.compare tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--color-gray);
+        margin-bottom: 4px;
+      }
       .hero p.lead { font-size: 15px; }
       .step .step-num { font-size: 26px; }
     }
@@ -470,6 +542,47 @@
             <p>画像まで1つに埋め込んだ配布用HTML（PDF印刷・保存対応）と、最初から画像が差し込まれたWord（.docx）の両方を出力できます。WordファイルはGoogleドライブへ上げればGoogleドキュメントへ変換可能です。</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Comparison</div>
+        <h2>なぜAPIではなく「ブラウザ版完結」にしたのか</h2>
+        <p class="compare-lead">開発者向けのAPI（外部プログラムからGeminiを呼び出す仕組み）を使えば、動画の読み取りコマ数を増やす「高フレームレート指定」や完全自動化も技術的には可能です。しかし、現場での導入しやすさと安全性を優先し、あえてブラウザ版とローカルHTML（手元のPCだけで動く画面）を組み合わせる設計にしました。</p>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col">比較項目</th>
+              <th scope="col" class="compare-focus">今回の仕組み（ブラウザ版完結）</th>
+              <th scope="col">APIを使う場合（開発者向け）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">費用</th>
+              <td data-label="今回の仕組み（ブラウザ版完結）">無料プランのまま運用可能（追加費用ゼロ）</td>
+              <td data-label="APIを使う場合（開発者向け）">従量課金（使った分だけ料金が発生し、使いすぎ防止の上限設定も必要）</td>
+            </tr>
+            <tr>
+              <th scope="row">導入・管理</th>
+              <td data-label="今回の仕組み（ブラウザ版完結）">ブラウザとHTMLファイル1つだけで即使える</td>
+              <td data-label="APIを使う場合（開発者向け）">APIキー（プログラム用のパスワード）の発行や、漏洩防止の厳重な管理が必要</td>
+            </tr>
+            <tr>
+              <th scope="row">読み取りと調整</th>
+              <td data-label="今回の仕組み（ブラウザ版完結）">1 FPS（1秒間に1コマ）で大枠を抽出し、ズレた箇所だけ手元で微調整</td>
+              <td data-label="APIを使う場合（開発者向け）">1秒あたりのコマ数を増やして細かく読めるが、処理量に比例して費用も増える</td>
+            </tr>
+            <tr>
+              <th scope="row">向いている環境</th>
+              <td data-label="今回の仕組み（ブラウザ版完結）">非エンジニア中心の業務・セキュリティ制限のある社内PC・手軽に始めたい現場</td>
+              <td data-label="APIを使う場合（開発者向け）">大量の動画を毎日完全自動で処理したいシステム連携向け</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="compare-note">すべてを自動化するのではなく、「大枠の抽出は無料のブラウザ版（1 FPS）に任せ、ズレた部分だけ手元のローカルHTMLで直す」という役割分担にしました。費用・安全性・使いやすさのバランスが取れた、現場で無理なく運用できる現実的な仕組みを目指しました。</p>
       </div>
     </section>
 
