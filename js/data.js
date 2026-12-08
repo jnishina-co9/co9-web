@@ -48,8 +48,8 @@ export const cards = [
         },
       ],
     },
-    ja: { title: "【2026年11月】Gemini＆Google検索の「履歴は残して学習オフ」最新設定ガイド" },
-    en: { title: "Gemini & Google Search (Nov 2026): Keep History with AI Training Off" },
+    ja: { title: "【2026年11月 仕様変更】「履歴を残したまま学習オフ」が新しく可能に。GeminiとGoogle検索のプライバシーを守る設定" },
+    en: { title: "[Nov 2026 Update] Keep History with AI Training Off: Privacy Settings for Gemini & Google Search" },
   },
   {
     id: "sol026",
