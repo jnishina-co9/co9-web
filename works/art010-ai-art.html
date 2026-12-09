@@ -116,6 +116,10 @@
       grid-column: 1 / -1;
     }
 
+    .about-grid > .about-card.about-card--before:hover {
+      transform: none;
+    }
+
     .about-card--black {
       background: var(--color-black);
       color: var(--color-white);
@@ -148,15 +152,44 @@
       line-height: 1.7;
     }
 
+    /* 元画像(BEFORE)カード内の注釈 */
+    .about-card p.before-note {
+      font-size: 14px;
+      color: var(--color-gray);
+      margin: 0 0 16px;
+    }
+
     /* セクション間の余白: 全テンプレ統一の96px(スマホ48px) */
     .about,
     .links {
       margin-top: 96px;
     }
 
+    /* ---- 元画像一覧(Before) ---- */
+    .before-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .before-item {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--color-white);
+      aspect-ratio: 3 / 2;
+    }
+
+    .before-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* ---- レスポンシブ ---- */
     @media (max-width: 560px) {
-      .about-grid {
+      .about-grid,
+      .before-grid {
         grid-template-columns: 1fr;
       }
 
@@ -313,6 +346,28 @@
           <div class="about-card about-card--black about-card--wide">
             <p class="about-label">Design Concept</p>
             <p>「Modern Scenic Poster（風景を幾何学で描くモダンポスター）」をテーマに、日常や地域の風景写真を洗練されたグラフィックへ変換する独自プロンプトを設計しました。<br>AI特有の過剰な描き足しを抑え、元写真の座標マップ（画面上の位置・比率・余白）と固有の色彩を忠実に抽出するルールを組み込むことで、風景本来の空気感を保ったまま、広報やWebビジュアルに活用できるモダンなアートポスターへと仕上げています。</p>
+          </div>
+
+          <div class="about-card about-card--wide about-card--before">
+            <p class="about-label">Before</p>
+            <p class="before-note">今回使用した元画像です（東京タワーのみ1枚の写真から縦・横2パターンを生成しています）。</p>
+            <div class="before-grid">
+              <figure class="before-item">
+                <img src="../img/works/art010/before01.webp" alt="晴天の青空のもと、都心のビル群の中に東京タワーがそびえ立つ風景写真" width="1000" height="753" loading="lazy">
+              </figure>
+              <figure class="before-item">
+                <img src="../img/works/art010/before02.webp" alt="曇り空の下、隅田川と高架道路の向こうに東京スカイツリーと街並みが広がる風景写真" width="1000" height="662" loading="lazy">
+              </figure>
+              <figure class="before-item">
+                <img src="../img/works/art010/before03.webp" alt="夜の街灯に照らされた東京駅丸の内駅舎と駅前広場の夜景写真" width="1000" height="667" loading="lazy">
+              </figure>
+              <figure class="before-item">
+                <img src="../img/works/art010/before04.webp" alt="青空と堀の水面、豊かな木々の上に漆黒の天守閣がそびえる岡山城の風景写真" width="1000" height="667" loading="lazy">
+              </figure>
+              <figure class="before-item">
+                <img src="../img/works/art010/before05.webp" alt="青空と緑の木々を背景に、岩山と恐竜のモニュメントが立つ恐竜公園の風景写真" width="1000" height="667" loading="lazy">
+              </figure>
+            </div>
           </div>
 
         </div>
