@@ -29,6 +29,14 @@
 
 export const cards = [
   {
+    id: "sol027",
+    category: "solution",
+    size: "s",
+    href: "works/sol027-manual-gdocs-builder.html",
+    ja: { title: "Skills | 撮影・赤枠＆ぼかし加工・Googleドキュメント化まで全自動のマニュアル作成スキル" },
+    en: { title: "Skills | Automated Manual Builder: Capture, Annotate, and Export to Google Docs" },
+  },
+  {
     id: "col012",
     category: "column",
     size: "s",
@@ -42,7 +50,7 @@ export const cards = [
       links: [
         {
           sub: "NOTE",
-          label: "noteの記事を読む",
+          label: "noteで記事を読む",
           href: "https://note.com/co9_note/n/n16030e42ac36",
           external: true,
         },
@@ -80,7 +88,7 @@ export const cards = [
       links: [
         {
           sub: "NOTE",
-          label: "noteの記事を読む",
+          label: "noteで記事を読む",
           href: "https://note.com/co9_note/n/n2912ffe74d08",
           external: true,
         },
