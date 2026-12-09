@@ -10,8 +10,8 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <title>【検証 第3弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ | 深森呼吸</title>
-  <meta name="description" content="PC操作の録画動画から、赤枠・丸数字・矢印などの注釈付きスクリーンショット入りマニュアル（PDF印刷対応HTML／Word）を作成する仕組みづくりの検証第3弾。無料版のGeminiスキルと自作ローカルHTMLツール『FrameSnap v2』を組み合わせた2ステップ構成です。">
+  <title>【検証 第2弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ | 深森呼吸</title>
+  <meta name="description" content="PC操作の録画動画から、赤枠・丸数字・矢印などの注釈付きスクリーンショット入りマニュアル（PDF印刷対応HTML／Word）を作成する仕組みづくりの検証第2弾。無料版のGeminiスキルと自作したHTMLツール『FrameSnap v2』を組み合わせた2ステップ構成です。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;600;700;800&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -435,10 +435,10 @@
       <div class="inner">
         <div class="title-card">
           <p class="eyebrow">Solution</p>
-          <h1>【検証 第3弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ</h1>
+          <h1>【検証 第2弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ</h1>
         </div>
 
-        <p class="lead">PC操作の録画動画から、赤枠・丸数字・矢印などの注釈付きスクリーンショット入りマニュアル（PDF印刷対応HTML／Word）を作成する仕組みづくりの検証第3弾です。<br>無料版のGeminiで動画から手順文・時刻・赤枠座標をまとめたJSON（項目ごとに整理されたデータ）を出力し、自作した完全ローカルHTMLツール『FrameSnap v2』で画像抽出から注釈編集・資料保存までを完結させる2ステップ構成としました。追加費用ゼロとローカル環境の安全性を両立しながら、前バージョンの課題だった「画像再送信の手間」や「10枚制限」を解消しています。</p>
+        <p class="lead">PC操作の録画動画から、赤枠・丸数字・矢印などの注釈付きスクリーンショット入りマニュアル（PDF印刷対応HTML／Word）を作成する仕組みづくりの検証第2弾です。<br>無料版のGeminiで動画から手順文・時刻・赤枠座標をまとめたJSON（項目ごとに整理されたデータ）を出力し、完全オフラインで動く自作のHTMLツール『FrameSnap v2』で画像抽出から注釈編集・資料保存までを完結させる2ステップ構成としました。追加費用ゼロとローカル環境の安全性を両立しながら、前バージョンの課題だった「画像再送信の手間」や「10枚制限」を解消しています。</p>
 
         <figure class="mock-pc" aria-label="ツールの操作デモ動画">
           <div class="mock-bar" aria-hidden="true">
@@ -460,7 +460,7 @@
         <div class="about-grid">
           <div class="about-card about-card--wide">
             <p class="about-label">Project</p>
-            <p class="project-name">【検証 第3弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ</p>
+            <p class="project-name">【検証 第2弾】無料Gemini × 自作ツールでHTML、Wordマニュアルを作成する2ステップ</p>
           </div>
           <div class="about-card">
             <p class="about-label">Date</p>
@@ -472,7 +472,7 @@
           </div>
           <div class="about-card about-card--wide">
             <p class="about-label">URL</p>
-            <p class="url-line">非公開（ローカルHTMLツール＋Geminiスキル構成のため）</p>
+            <p class="url-line">非公開（自作したHTMLツール＋Geminiスキル構成のため）</p>
           </div>
         </div>
 
@@ -507,7 +507,7 @@
             </tr>
             <tr>
               <th>制約・スコープ外</th>
-              <td>PowerPoint（.pptx）・Googleスライド形式の出力は対象外（スライド資料が必要な場合はv1を利用）／準備する動画は1ファイル最大2GB・精度安定のため30秒〜1分程度での撮影を推奨</td>
+              <td>PowerPoint（.pptx）・Googleスライド形式の出力は対象外（スライド資料が必要な場合は第1弾を利用）／準備する動画は1ファイル最大2GB・精度安定のため30秒〜1分程度での撮影を推奨</td>
             </tr>
           </tbody>
         </table>
@@ -519,7 +519,7 @@
       <div class="inner">
         <div class="sec-label en">Concept</div>
         <h2>Geminiとのやり取りを1回に集約し、ブラウザ内だけで仕上げる</h2>
-        <p class="concept-copy">前バージョンでの検証（3ステップ構成）での課題「切り出した画像をGeminiへ送り直す二度手間」「1回10枚までの添付制限」「自動赤枠の微調整のしづらさ」を解消しました。<span class="black">①動画解析・データ出力（Gemini）→ ②画像抽出・注釈調整・資料生成（ローカルHTML）の2ステップに工程を集約し、</span>無料プランのまま、手元のPCだけでマニュアルを仕上げられます。</p>
+        <p class="concept-copy">前バージョンでの検証（3ステップ構成）での課題「切り出した画像をGeminiへ送り直す二度手間」「1回10枚までの添付制限」「自動赤枠の微調整のしづらさ」を解消しました。<span class="black">①動画解析・データ出力（Gemini）→ ②画像抽出・注釈調整・資料生成（自作HTMLツール）の2ステップに工程を集約し、</span>無料プランのまま、手元のPCだけでマニュアルを仕上げられます。</p>
         <div class="grid4">
           <div class="cell">
             <span class="num en">01</span>
@@ -534,7 +534,7 @@
           <div class="cell">
             <span class="num en">03</span>
             <h3>再送信の手間と10枚制限を解消</h3>
-            <p>前バージョンではステップ3で切り出した画像をGeminiへ再添付する必要があったが、この工程自体を廃止。ステップ2で画像抽出・編集、成果物（HTMLファイル/Word）まで一貫して制作する運用にしたため、画像が何枚でも10枚制限に引っかかることがなくなりました。</p>
+            <p>前バージョンではステップ3で切り出した画像をGeminiへ再添付する必要がありましたが、この工程自体を廃止しました。ステップ2で画像抽出・編集、成果物（HTMLファイル/Word）まで一貫して制作する運用にしたため、画像が何枚でも10枚制限に引っかかることがなくなりました。</p>
           </div>
           <div class="cell">
             <span class="num en">04</span>
@@ -550,7 +550,7 @@
       <div class="inner">
         <div class="sec-label en">Comparison</div>
         <h2>なぜAPIではなく「ブラウザ版完結」にしたのか</h2>
-        <p class="compare-lead">開発者向けのAPI（外部プログラムからGeminiを呼び出す仕組み）を使えば、動画の読み取りコマ数を増やす「高フレームレート指定」や完全自動化も技術的には可能です。しかし、現場での導入しやすさと安全性を優先し、あえてブラウザ版とローカルHTML（手元のPCだけで動く画面）を組み合わせる設計にしました。</p>
+        <p class="compare-lead">開発者向けのAPI（外部プログラムからGeminiを呼び出す仕組み）を使えば、動画の読み取りコマ数を増やす「高フレームレート指定」や完全自動化も技術的には可能です。しかし、現場での導入しやすさと安全性を優先し、あえてブラウザ版と自作したHTMLツール（手元のPCだけで動く画面）を組み合わせる設計にしました。</p>
         <table class="compare">
           <thead>
             <tr>
@@ -582,7 +582,7 @@
             </tr>
           </tbody>
         </table>
-        <p class="compare-note">すべてを自動化するのではなく、「大枠の抽出は無料のブラウザ版（1 FPS）に任せ、ズレた部分だけ手元のローカルHTMLで直す」という役割分担にしました。費用・安全性・使いやすさのバランスが取れた、現場で無理なく運用できる現実的な仕組みを目指しました。</p>
+        <p class="compare-note">すべてを自動化するのではなく、「大枠の抽出は無料のブラウザ版（1 FPS）に任せ、ズレた部分だけ手元のHTMLツールで直す」という役割分担にしました。費用・安全性・使いやすさのバランスが取れた、現場で無理なく運用できる現実的な仕組みを目指しました。</p>
       </div>
     </section>
 
@@ -593,12 +593,12 @@
         <h2>主な機能</h2>
         <div class="feat">
           <div>
-            <h3><span class="fnum en">1</span>動画解析とJSON（手順データ）出力</h3>
+            <h3><span class="fnum en">1</span>動画解析とJSON出力</h3>
             <p>動画を読み込ませると、タイトル・概要・事前準備・各手順（時刻・操作内容・赤枠の座標）をまとめたJSON（項目ごとに整理されたデータ）を1つのコピー枠で出力します。映っていない操作を推測で補わない制御も組み込んでいます。</p>
           </div>
           <div>
             <h3><span class="fnum en">2</span>ローカルツール『FrameSnap v2』</h3>
-            <p>左側に元動画、右側にGeminiのデータを貼り付けるだけで、前後の余分な文章を除いて必要なデータだけを自動認識します。画像形式（PNG・JPEG・WebP）を選び、全手順のスクリーンショットを自動赤枠付きでまとめて切り出せます。</p>
+            <p>左側に元動画を読み込み、右側にGeminiのデータを貼り付けるだけで、前後の余分な文章を除いて必要なデータだけを自動認識します。画像形式（PNG・JPEG・WebP）を選び、全手順のスクリーンショットを自動赤枠付きでまとめて切り出せます。</p>
           </div>
           <div>
             <h3><span class="fnum en">3</span>自動赤枠と直感的な注釈・文章編集</h3>
@@ -622,7 +622,7 @@
             <span class="step-num en">01</span>
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
-              <h3>動画から手順データ（JSON）を作成</h3>
+              <h3>動画からJSONを作成</h3>
               <p>ブラウザ版GeminiでCanvas（文書・コードの編集機能）などをオフにし、動画を添付して「@manual-v2-step1-video-analysis」を実行します。手順文・時刻・赤枠座標をまとめたデータ（JSON）が1つのコピー枠で出力されます。</p>
             </div>
           </li>
@@ -631,7 +631,7 @@
             <span class="step-marker" aria-hidden="true"></span>
             <div class="step-content">
               <h3>『FrameSnap v2』で抽出・調整・資料を完成</h3>
-              <p>ローカルHTMLツール『FrameSnap v2』に元動画とコピーしたデータを読み込み、ブラウザ内ですべての静止画を一括抽出します。必要に応じて赤枠・丸数字・矢印の微調整や文章の手直しを行い、配布用HTML（PDF印刷対応）またはWord（.docx）として保存します。</p>
+              <p>自作したHTMLツール『FrameSnap v2』に元動画とコピーしたデータを読み込み、ブラウザ内ですべての静止画を一括抽出します。必要に応じて赤枠・丸数字・矢印の微調整や文章の手直しを行い、配布用HTML（PDF印刷対応）またはWord（.docx）として保存します。</p>
             </div>
           </li>
         </ol>
