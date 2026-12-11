@@ -29,6 +29,14 @@
 
 export const cards = [
   {
+    id: "sol028",
+    category: "solution",
+    size: "s",
+    href: "works/sol028-offline-builder.html",
+    ja: { title: "Skills | ネット制限のある職場でも動く！AIアプリを安全に完全オフライン化するスキル" },
+    en: { title: "Skills | Safely Convert AI Web Apps to Fully Offline Single HTML for Restricted Networks" },
+  },
+  {
     id: "sol027",
     category: "solution",
     size: "s",
