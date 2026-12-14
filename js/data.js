@@ -29,6 +29,14 @@
 
 export const cards = [
   {
+    id: "sol029",
+    category: "solution",
+    size: "w",
+    href: "works/sol029-seitai-consent-app.html",
+    ja: { title: "整体サロン向けカウンセリングシート兼施術同意書アプリ" },
+    en: { title: "Counseling Sheet & Treatment Consent App for Chiropractic Salons" },
+  },
+  {
     id: "sol028",
     category: "solution",
     size: "s",

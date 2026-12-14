@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>整体サロン向けカウンセリングシート兼施術同意書アプリ | 深森呼吸</title>
+  <meta name="description" content="タブレット1台で受付入力・手書き署名・2ページPDF自動生成・Googleドライブ保存・スプレッドシート記録・控えメール送信までを完結させる整体サロン向けWebアプリの紹介と仕様。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;600;700;800&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/work.css">
+  <style>
+    /* ============================================================
+       SOLUTIONテンプレ(仕様書兼作品紹介・スライド型)
+       - 背景は白で統一
+       - このテンプレは直角基調(角丸はBACKピルとデモ動画ブラウザ枠のみ)
+       ============================================================ */
+
+    body {
+      line-height: 1.8;
+    }
+
+    .en {
+      font-family: var(--font-accent);
+      letter-spacing: 0.12em;
+    }
+
+    /* section.slab / .hero / .inner の幅・paddingはwork.cssで共通定義 */
+
+    .slab--white { background: var(--color-white); }
+
+    /* セクション見出し共通(アクセントラベル+大見出し)
+       ※CTAボタン内の .label(work.css)と衝突しないよう .sec-label にする */
+    .sec-label {
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--color-black);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    .slab h2 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin: 0 0 40px;
+    }
+
+    /* Quick Summary内の副見出し(Specification等、独立セクションほどの重みは持たせない) */
+    .sub-heading {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 20px;
+    }
+
+    /* ===== HERO(タイトルカード → リード文 → デモ動画) =====
+       タイトルは他テンプレ共通の .title-card(work.css:アクセント背景×白文字)をそのまま使う
+       (--radius:0 のためこのカードも直角になり、直角基調と矛盾しない) */
+    .hero p.lead {
+      font-size: 17px;
+      margin: 0 0 64px;
+    }
+
+    /* ===== Quick Summary ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 96px; /* スラブ内の次見出しとの境界もスラブ間と同じ96pxに揃える */
+    }
+
+    .about-card {
+      background: var(--color-white);
+      color: var(--color-charcoal);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 30px) clamp(22px, 4vw, 32px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px) rotate(-1.6deg) scale(1.02);
+    }
+
+    .about-grid > .about-card:nth-child(even):hover {
+      transform: translateY(-8px) rotate(1.6deg) scale(1.02);
+    }
+
+    .about-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .about-label {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-black);
+      margin: 0 0 12px;
+    }
+
+    .about-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.9;
+    }
+
+    .about-card p.project-name {
+      font-size: clamp(17px, 2.6vw, 21px);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .url-line {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .url-line a {
+      font-family: var(--font-accent);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--color-charcoal);
+      font-weight: 600;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    .url-line a:hover {
+      text-decoration: none;
+    }
+
+    /* ===== Concept(コンセプトコピー+任意で特徴グリッド) ===== */
+    .concept-copy {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.9;
+      margin: 0 0 40px;
+    }
+    .concept-copy:last-child { margin-bottom: 0; }
+    .black { color: var(--color-black); }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* 2行2列で固定(バランス優先) */
+      border-top: 1px solid var(--color-charcoal);
+      border-left: 1px solid var(--color-charcoal);
+    }
+    .grid4 .cell {
+      border-right: 1px solid var(--color-charcoal);
+      border-bottom: 1px solid var(--color-charcoal);
+      padding: 32px 26px;
+    }
+    .grid4 .num {
+      font-family: var(--font-accent);
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--color-black);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .grid4 h3 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
+    .grid4 p { font-size: 15.5px; margin: 0; }
+
+    /* ===== Features(番号付き見出し+説明) ===== */
+    .feat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+    .feat h3 {
+      font-size: 18px;
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--color-charcoal);
+      margin: 0 0 16px;
+    }
+    .feat h3 .fnum {
+      font-family: var(--font-accent);
+      color: var(--color-black);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+    .feat p { font-size: 15.5px; margin: 0; }
+
+    /* ===== Flow(縦ライン+単一列。マーカーはホバーで四角→ひし形に回転) ===== */
+    .steps {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 68px;
+      width: 1px;
+      background: var(--divider-strong);
+    }
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 24px 1fr;
+      align-items: start;
+      padding-bottom: 48px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step .step-num {
+      grid-column: 1;
+      font-family: var(--font-accent);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-black);
+      padding-top: 2px;
+    }
+    .step .step-marker {
+      position: absolute;
+      top: 9px;
+      left: 63px;
+      width: 10px;
+      height: 10px;
+      background: var(--color-charcoal);
+      transform: rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+    .step:hover .step-marker {
+      transform: rotate(45deg) scale(1.8);
+      background: var(--color-black);
+    }
+    .step .step-content {
+      grid-column: 3;
+      padding-left: 4px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step:hover .step-content {
+      transform: translate(10px, -6px);
+    }
+    .step h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+    .step p { font-size: 15.5px; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .step-marker, .step-content { transition: none; }
+    }
+
+    /* ===== UI/UX(縦線リスト) ===== */
+    .why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .why > div { border-left: 4px solid var(--color-black); padding-left: 22px; }
+    .why h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+    .why p { font-size: 15.5px; margin: 0; }
+
+    /* ===== 基本情報テーブル(概要セクションに統合) ===== */
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-white);
+    }
+    table.spec th, table.spec td {
+      border: 1px solid var(--color-charcoal);
+      padding: 15px 20px;
+      font-size: 15.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.spec th {
+      background: var(--color-bg);
+      font-weight: 700;
+      width: 26%;
+      white-space: nowrap;
+    }
+    /* このテンプレのチップは直角 */
+    table.spec .chip { border-radius: 0; }
+
+    /* ===== おわりに+リンク ===== */
+    .slab .link-list { max-width: 460px; }
+    /* このテンプレのCTAボタンは直角 */
+    .slab .cta { border-radius: 0; }
+
+    /* ===== デモ動画 ===== */
+    .mock-pc {
+      margin: 0; /* figureのUAマージン打ち消し(次スラブとの96pxはheroのpaddingが担う) */
+      width: 100%;
+      background: var(--color-white);
+      border-radius: 20px; /* サイト直角化後もブラウザ枠のみ角丸を維持 */
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(26, 26, 26, 0.10), 0 10px 28px rgba(26, 26, 26, 0.14);
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--color-bg);
+    }
+
+    .mock-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--color-bg);
+    }
+
+    .mock-dot:nth-child(1) { background: var(--color-black); }
+    .mock-dot:nth-child(2) { background: var(--color-charcoal); }
+
+    .mock-url {
+      margin-left: 8px;
+      background: var(--color-bg);
+      color: var(--color-charcoal);
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      padding: 3px 14px;
+      line-height: 1.6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mock-pc video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== レスポンシブ(自動段組み+560px調整 ※work.cssと統一) ===== */
+    @media (max-width: 560px) {
+      .grid4 { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; margin-bottom: 48px; }
+      .url-line a { font-size: 13.5px; }
+      .mock-bar { padding: 9px 12px; }
+      table.spec th, table.spec td { display: block; width: 100%; border-top: none; }
+      table.spec tr:first-child th { border-top: 1px solid var(--color-charcoal); }
+      .hero p.lead { font-size: 15px; }
+      .step .step-num { font-size: 26px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="work-header">
+    <a class="work-logo" href="../index.html" aria-label="深森呼吸 ホーム">
+      <img src="../img/logo-co9.svg" alt="深森呼吸" width="857" height="336" loading="lazy">
+    </a>
+  </header>
+
+  <a class="totop" href="#top" aria-label="ページの先頭に戻る">
+    <span class="totop-label">TOP</span>
+    <span class="totop-arrow" aria-hidden="true">&#8594;</span>
+  </a>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="inner">
+        <div class="title-card">
+          <p class="eyebrow">Solution</p>
+          <h1>整体サロン向けカウンセリングシート兼施術同意書アプリ</h1>
+        </div>
+
+        <p class="lead">架空の店舗「整体サロン 碧（あお）」をモデルに、タブレット受付用の「カウンセリングシート 兼 施術同意書」Webアプリを開発しました。<br>
+お客様の情報入力から確認チェック、手書きサインまでをタブレット1画面で完結。送信するだけで、同意書PDFの作成・Googleドライブへの保管・台帳への記録・控えメールの送信まで一気に行えます。<br>
+公開中の体験デモでは、見本データの一括入力ボタンを使って一連の受付操作をお試しいただけます。</p>
+
+        <figure class="mock-pc" aria-label="整体サロン向けカウンセリングシート兼施術同意書Webアプリの操作デモ動画">
+          <div class="mock-bar" aria-hidden="true">
+            <span class="mock-dot"></span>
+            <span class="mock-dot"></span>
+            <span class="mock-dot"></span>
+            <span class="mock-url">jnishina-co9.github.io/demo-seitai-consent-app</span>
+          </div>
+          <video src="../img/works/sol029/demo.mp4" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- QUICK SUMMARY & SPECIFICATION -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Quick Summary</div>
+        <h2>概要</h2>
+        <div class="about-grid">
+          <div class="about-card about-card--wide">
+            <p class="about-label">Project</p>
+            <p class="project-name">整体サロン向けカウンセリングシート兼施術同意書アプリ</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Date</p>
+            <p>2026年12月</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Tool</p>
+            <p>Google Antigravity IDE</p>
+          </div>
+          <div class="about-card about-card--wide">
+            <p class="about-label">URL</p>
+            <p class="url-line"><a href="https://jnishina-co9.github.io/demo-seitai-consent-app/" target="_blank" rel="noopener">体験デモアプリを開いてみる ↗</a></p>
+            <p>※デモモードのため、実際の保存やメール送信は行われません。</p>
+          </div>
+        </div>
+
+        <div class="sec-label en">Specification</div>
+        <h3 class="sub-heading">仕様</h3>
+        <table class="spec">
+          <tbody>
+            <tr>
+              <th>技術スタック</th>
+              <td>
+                <div class="chips">
+                  <span class="chip">HTML / CSS / JavaScript</span>
+                  <span class="chip">Google Apps Script（GAS）</span>
+                  <span class="chip">Googleドキュメント / スプレッドシート / ドライブ</span>
+                  <span class="chip">clasp</span>
+                  <span class="chip">zipcloud API（郵便番号検索）</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>動作環境</th>
+              <td>タブレット・パソコン・スマートフォンのモダンブラウザ（タブレットでの店舗受付を最優先に設計）</td>
+            </tr>
+            <tr>
+              <th>制約・スコープ外</th>
+              <td>郵便番号からの住所自動入力はインターネット接続が必要（オフライン時・サービス停止時は住所を手入力）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Concept</div>
+        <h2>紙の同意書をなくし、受付から控え保管まで完全ペーパーレスに</h2>
+        <p class="concept-copy">紙のカウンセリングシートの印刷・記入・スキャン・保管や控えの受け渡しといった手作業を、タブレット1台に置き換える受付アプリです。<span class="black">お客様が送信するだけで裏側の事務処理まで自動で完了し、受付の手間・保管スペース・転記ミスをまとめて削減できます。</span></p>
+        <div class="grid4">
+          <div class="cell">
+            <span class="num en">01</span>
+            <h3>完全ペーパーレスで保管・管理の手間ゼロ</h3>
+            <p>紙の印刷・スキャン・ファイリングや棚の保管スペースが不要になります。過去のカルテもGoogleドライブやスプレッドシートからすぐ探し出せます。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">02</span>
+            <h3>普段のGoogle環境だけで低コスト導入</h3>
+            <p>Googleドライブ・スプレッドシート・Gmailをそのまま連携基盤として使うため、専用サーバーや高額な維持費をかけずに始められます。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">03</span>
+            <h3>入力から控え送付まで事務作業を自動化</h3>
+            <p>転記作業やPDF作成、メール送信まで自動で行われるため、記載ミスや控えの渡し忘れを防ぎ、スタッフの受付負担を大幅に減らせます。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">04</span>
+            <h3>claspを使った保守・更新対応</h3>
+            <p>手元からコマンド操作でプログラムを直接更新できるclasp（管理用ツール）を取り入れているため、公開後の文言修正や機能改善も、運用中のURLを変えずに素早く反映できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="slab">
+      <div class="inner">
+        <div class="sec-label en">Features</div>
+        <h2>主な機能</h2>
+        <div class="feat">
+          <div>
+            <h3><span class="fnum en">1</span>郵便番号7桁からの住所自動入力</h3>
+            <p>登録やAPIキー（連携用の秘密鍵）不要の無料公開API（zipcloud：郵便番号から住所を返す外部サービス連携窓口）を使い、7桁の数字だけで住所を補完します。個人情報は送信せず、通信できない環境では手入力もできます。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">2</span>手書き署名＆必須チェック</h3>
+            <p>タブレットの指やスタイラスペンで滑らかにサインできる署名欄（Canvas：ブラウザ上の描画機能）に加え、施術メニューの複数選択や確認事項9項目すべてへの「はい」必須チェックにより同意漏れを防ぎます。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">3</span>2ページ構成の控えPDFを自動作成</h3>
+            <p>1ページ目にカウンセリング内容と署名枠、2ページ目に利用規約を配置した2ページ構成のPDFを自動生成し、そのまま正式な控えとして扱えます。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">4</span>スプレッドシートへの自動反映</h3>
+            <p>受付番号を自動採番し、入力された全項目と保存先PDFのリンクをカルテ台帳へ1行で記録します。電話番号の先頭「0」欠落を防ぐ補正も備えています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Flow</div>
+        <h2>受付から自動処理までの4ステップ</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num en">01</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>お客様が入力・署名して送信</h3>
+              <p>お客様がタブレットで基本情報・症状・確認事項を入力し、利用規約を確認のうえ手書き署名をして送信ボタンを押します。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">02</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>2ページPDFが自動作成されGoogleドライブへ格納</h3>
+              <p>裏側のGAS（Google Apps Script：Googleのサービス連携プログラム）が、入力内容と署名画像をテンプレートに差し込んで2ページ構成のPDFを作成し、Googleドライブの専用フォルダへ自動保存します。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">03</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>スプレッドシートへ自動反映</h3>
+              <p>受付番号を自動採番し、入力された全項目とGoogleドライブに保存したPDFファイルのURLを、スプレッドシート（カルテ台帳）へ1行で自動記録します。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">04</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>お客様と管理者へPDF付きメールを自動送信</h3>
+              <p>作成した控えPDFを添付した完了メールをお客様宛（To）へ自動送信し、同時に店舗管理者宛にもBcc（他受信者にアドレスを見せない控え送付）で通知が届きます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- UI/UX -->
+    <section class="slab">
+      <div class="inner">
+        <div class="sec-label en">UI / UX</div>
+        <h2>使いやすさの工夫</h2>
+        <div class="why">
+          <div>
+            <h3>上から順に答えるだけの1画面設計</h3>
+            <p>画面が切り替わらず上から順番に入力していく構成のため、タブレット操作に不慣れなお客様でも途中で迷うことなく記入を終えられます。</p>
+          </div>
+          <div>
+            <h3>長い利用規約は必要なときだけ開ける表示に</h3>
+            <p>長文になりがちな利用規約を必要なときだけ開いて読める開閉式にすることで、画面が縦に間延びせず、お客様が文字量に圧倒されずスムーズに入力へ進めます。</p>
+          </div>
+          <div>
+            <h3>連続受付に配慮した自動リセット</h3>
+            <p>送信完了画面を表示した後は自動で初期の受付画面に戻るため、スタッフが毎回再読み込みしなくても次のお客様へそのままタブレットを渡せます。</p>
+          </div>
+          <div>
+            <h3>商談打ち合わせを効率化する一括入力デモ</h3>
+            <p>クライアントとの商談や実演時に毎回手入力しなくて済むよう、見本データをボタンひとつで一括入力できるデモ機能を用意し、実際のPDF作成やメール通知までスムーズに確認できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Links</div>
+        <h2>もっと詳しく</h2>
+        <div class="link-list">
+          <a class="cta" href="https://jnishina-co9.github.io/demo-seitai-consent-app/" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">TRY IT</span>デモ画面を使ってみる</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta" href="https://note.com/co9_note/n/n5047dc31917e" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">NOTE</span>noteで記事を読む</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta cta--white" href="../about/contact.html">
+            <span class="label"><span class="sub">CONTACT</span>こんなツールが欲しい、を相談する</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="work-footer">
+    <p><small>&copy; 2026 深森呼吸 — SHINSHIN KOKYU</small></p>
+  </footer>
+
+</body>
+</html>
