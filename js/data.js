@@ -29,6 +29,14 @@
 
 export const cards = [
   {
+    id: "sol030",
+    category: "solution",
+    size: "s",
+    href: "works/sol030-clip-grid.html",
+    ja: { title: "Googleドライブで管理する、AIプロンプト＆参考画像アーカイブアプリ" },
+    en: { title: "AI Prompt & Reference Image Archive App Managed via Google Drive" },
+  },
+  {
     id: "sol029",
     category: "solution",
     size: "w",
