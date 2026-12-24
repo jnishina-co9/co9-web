@@ -33,8 +33,8 @@ export const cards = [
     category: "solution",
     size: "s",
     href: "works/sol031-supply-stock-app.html",
-    ja: { title: "Gemini APIで自動入力。備品・在庫スキャン管理アプリ" },
-    en: { title: "Auto-Fill with Gemini API: Supply & Stock Scan Management App" },
+    ja: { title: "Gemini APIで自動入力。備品・在庫管理アプリ" },
+    en: { title: "Auto-Fill with Gemini API: Supply & Stock Management App" },
   },
   {
     id: "sol030",
