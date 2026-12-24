@@ -61,6 +61,15 @@ export const cards = [
     en: { title: "Skills | Safely Convert AI Web Apps to Fully Offline Single HTML for Restricted Networks" },
   },
   {
+    id: "art010",
+    category: "creation",
+    size: "s",
+    illustration: "img/works/art010/01.webp",
+    href: "works/art010-ai-art.html",
+    ja: { title: "AI Art #10" },
+    en: { title: "AI Art #10" },
+  },
+  {
     id: "sol027",
     category: "solution",
     size: "s",
@@ -90,15 +99,6 @@ export const cards = [
     },
     ja: { title: "【2026年11月 仕様変更】「履歴を残したまま学習オフ」が新しく可能に。GeminiとGoogle検索のプライバシーを守る設定" },
     en: { title: "[Nov 2026 Update] Keep History with AI Training Off: Privacy Settings for Gemini & Google Search" },
-  },
-  {
-    id: "art010",
-    category: "creation",
-    size: "s",
-    illustration: "img/works/art010/01.webp",
-    href: "works/art010-ai-art.html",
-    ja: { title: "AI Art #10" },
-    en: { title: "AI Art #10" },
   },
   {
     id: "sol026",
