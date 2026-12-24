@@ -29,11 +29,19 @@
 
 export const cards = [
   {
+    id: "sol031",
+    category: "solution",
+    size: "s",
+    href: "works/sol031-supply-stock-app.html",
+    ja: { title: "備品・在庫スキャン管理アプリ" },
+    en: { title: "Supply & Stock Scan Management App" },
+  },
+  {
     id: "sol030",
     category: "solution",
     size: "s",
     href: "works/sol030-clip-grid.html",
-    ja: { title: "Googleドライブで管理する、AIプロンプト＆参考画像アーカイブアプリ" },
+    ja: { title: "AIプロンプト＆参考画像アーカイブアプリ" },
     en: { title: "AI Prompt & Reference Image Archive App Managed via Google Drive" },
   },
   {

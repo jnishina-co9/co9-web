@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>備品・在庫スキャン管理アプリ | 深森呼吸</title>
+  <meta name="description" content="小規模店舗や少人数オフィス向けに開発した、スマートフォンとPCのどちらからでも使える備品・在庫管理Webアプリです。GASとGemini API、Googleスプレッドシート・ドライブ連携により専用サーバー不要で運用できます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;600;700;800&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/work.css">
+  <style>
+    /* ============================================================
+       SOLUTIONテンプレ(仕様書兼作品紹介・スライド型)
+       - 背景は白で統一
+       - このテンプレは直角基調(角丸はBACKピルとデモ動画ブラウザ枠のみ)
+       ============================================================ */
+
+    body {
+      line-height: 1.8;
+    }
+
+    .en {
+      font-family: var(--font-accent);
+      letter-spacing: 0.12em;
+    }
+
+    /* section.slab / .hero / .inner の幅・paddingはwork.cssで共通定義 */
+
+    .slab--white { background: var(--color-white); }
+
+    /* セクション見出し共通(アクセントラベル+大見出し)
+       ※CTAボタン内の .label(work.css)と衝突しないよう .sec-label にする */
+    .sec-label {
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--color-black);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    .slab h2 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin: 0 0 40px;
+    }
+
+    /* Quick Summary内の副見出し(Specification等、独立セクションほどの重みは持たせない) */
+    .sub-heading {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 20px;
+    }
+
+    /* ===== HERO(タイトルカード → リード文 → デモ動画) =====
+       タイトルは他テンプレ共通の .title-card(work.css:アクセント背景×白文字)をそのまま使う
+       (--radius:0 のためこのカードも直角になり、直角基調と矛盾しない) */
+    .hero p.lead {
+      font-size: 17px;
+      margin: 0 0 64px;
+    }
+
+    /* ===== Quick Summary ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 96px; /* スラブ内の次見出しとの境界もスラブ間と同じ96pxに揃える */
+    }
+
+    .about-card {
+      background: var(--color-white);
+      color: var(--color-charcoal);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 30px) clamp(22px, 4vw, 32px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px) rotate(-1.6deg) scale(1.02);
+    }
+
+    .about-grid > .about-card:nth-child(even):hover {
+      transform: translateY(-8px) rotate(1.6deg) scale(1.02);
+    }
+
+    .about-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .about-label {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-black);
+      margin: 0 0 12px;
+    }
+
+    .about-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.9;
+    }
+
+    .about-card p.project-name {
+      font-size: clamp(17px, 2.6vw, 21px);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .url-line {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .url-line a {
+      font-family: var(--font-accent);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--color-charcoal);
+      font-weight: 600;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    .url-line a:hover {
+      text-decoration: none;
+    }
+
+    /* ===== Concept(コンセプトコピー+任意で特徴グリッド) ===== */
+    .concept-copy {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.9;
+      margin: 0 0 40px;
+    }
+    .concept-copy:last-child { margin-bottom: 0; }
+    .black { color: var(--color-black); }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* 2行2列で固定(バランス優先) */
+      border-top: 1px solid var(--color-charcoal);
+      border-left: 1px solid var(--color-charcoal);
+    }
+    .grid4 .cell {
+      border-right: 1px solid var(--color-charcoal);
+      border-bottom: 1px solid var(--color-charcoal);
+      padding: 32px 26px;
+    }
+    .grid4 .num {
+      font-family: var(--font-accent);
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--color-black);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .grid4 h3 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
+    .grid4 p { font-size: 15.5px; margin: 0; }
+
+    /* ===== Features(番号付き見出し+説明) ===== */
+    .feat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+    .feat h3 {
+      font-size: 18px;
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--color-charcoal);
+      margin: 0 0 16px;
+    }
+    .feat h3 .fnum {
+      font-family: var(--font-accent);
+      color: var(--color-black);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+    .feat p { font-size: 15.5px; margin: 0; }
+
+    /* ===== Flow(縦ライン+単一列。マーカーはホバーで四角→ひし形に回転) ===== */
+    .steps {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 68px;
+      width: 1px;
+      background: var(--divider-strong);
+    }
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 24px 1fr;
+      align-items: start;
+      padding-bottom: 48px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step .step-num {
+      grid-column: 1;
+      font-family: var(--font-accent);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-black);
+      padding-top: 2px;
+    }
+    .step .step-marker {
+      position: absolute;
+      top: 9px;
+      left: 63px;
+      width: 10px;
+      height: 10px;
+      background: var(--color-charcoal);
+      transform: rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+    .step:hover .step-marker {
+      transform: rotate(45deg) scale(1.8);
+      background: var(--color-black);
+    }
+    .step .step-content {
+      grid-column: 3;
+      padding-left: 4px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step:hover .step-content {
+      transform: translate(10px, -6px);
+    }
+    .step h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+    .step p { font-size: 15.5px; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .step-marker, .step-content { transition: none; }
+    }
+
+    /* ===== UI/UX(縦線リスト) ===== */
+    .why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .why > div { border-left: 4px solid var(--color-black); padding-left: 22px; }
+    .why h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+    .why p { font-size: 15.5px; margin: 0; }
+
+    /* ===== 基本情報テーブル(概要セクションに統合) ===== */
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-white);
+    }
+    table.spec th, table.spec td {
+      border: 1px solid var(--color-charcoal);
+      padding: 15px 20px;
+      font-size: 15.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.spec th {
+      background: var(--color-bg);
+      font-weight: 700;
+      width: 26%;
+      white-space: nowrap;
+    }
+    /* このテンプレのチップは直角 */
+    table.spec .chip { border-radius: 0; }
+
+    /* ===== おわりに+リンク ===== */
+    .slab .link-list { max-width: 460px; }
+    /* このテンプレのCTAボタンは直角 */
+    .slab .cta { border-radius: 0; }
+
+    /* ===== デモ動画 ===== */
+    .mock-pc {
+      margin: 0; /* figureのUAマージン打ち消し(次スラブとの96pxはheroのpaddingが担う) */
+      width: 100%;
+      background: var(--color-white);
+      border-radius: 20px; /* サイト直角化後もブラウザ枠のみ角丸を維持 */
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(26, 26, 26, 0.10), 0 10px 28px rgba(26, 26, 26, 0.14);
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--color-bg);
+    }
+
+    .mock-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--color-bg);
+    }
+
+    .mock-dot:nth-child(1) { background: var(--color-black); }
+    .mock-dot:nth-child(2) { background: var(--color-charcoal); }
+
+    .mock-url {
+      margin-left: 8px;
+      background: var(--color-bg);
+      color: var(--color-charcoal);
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      padding: 3px 14px;
+      line-height: 1.6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mock-pc video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== レスポンシブ(自動段組み+560px調整 ※work.cssと統一) ===== */
+    @media (max-width: 560px) {
+      .grid4 { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; margin-bottom: 48px; }
+      .url-line a { font-size: 13.5px; }
+      .mock-bar { padding: 9px 12px; }
+      table.spec th, table.spec td { display: block; width: 100%; border-top: none; }
+      table.spec tr:first-child th { border-top: 1px solid var(--color-charcoal); }
+      .hero p.lead { font-size: 15px; }
+      .step .step-num { font-size: 26px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="work-header">
+    <a class="work-logo" href="../index.html" aria-label="深森呼吸 ホーム">
+      <img src="../img/logo-co9.svg" alt="深森呼吸" width="857" height="336" loading="lazy">
+    </a>
+  </header>
+
+  <a class="totop" href="#top" aria-label="ページの先頭に戻る">
+    <span class="totop-label">TOP</span>
+    <span class="totop-arrow" aria-hidden="true">&#8594;</span>
+  </a>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="inner">
+        <div class="title-card">
+          <p class="eyebrow">Solution</p>
+          <h1>備品・在庫スキャン管理アプリ</h1>
+        </div>
+        <p class="lead">
+          小規模店舗や少人数オフィス向けに開発した、スマートフォンとPCのどちらからでも使える備品・在庫管理Webアプリです。<br>
+          裏側の仕組みにはGoogle Apps Script（GAS：Googleサービス連携用の仕組み）とGemini API（画像解析などに使う生成AIの連携窓口）を採用し、使い慣れたGoogleスプレッドシートとGoogleドライブを保存先として活用しているため、専用サーバーを用意せずチームで安全に運用できます。<br>
+          あわせて、ログイン不要でブラウザ上だけで操作感を試せる体験用デモ版も公開しています。
+        </p>
+      </div>
+    </section>
+
+    <!-- QUICK SUMMARY & SPECIFICATION -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Quick Summary</div>
+        <h2>概要</h2>
+        <div class="about-grid">
+          <div class="about-card about-card--wide">
+            <p class="about-label">Project</p>
+            <p class="project-name">備品・在庫スキャン管理アプリ</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Date</p>
+            <p>2026年12月</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Tool</p>
+            <p>Google Antigravity IDE</p>
+          </div>
+          <div class="about-card about-card--wide">
+            <p class="about-label">URL</p>
+            <p class="url-line"><a href="https://jnishina-co9.github.io/demo-supply-stock-app/" target="_blank" rel="noopener">体験デモ版を開いてみる &#8599;</a></p>
+            <p style="margin-top: 10px; font-size: 14px;">※アプリ本体は、共有パスワードで保護されたチーム内のGoogleドライブ・スプレッドシートと直接連携する運用環境のため非公開としています。公開中のデモ版は、外部連携を行わず閲覧者のブラウザ内だけに一時保存して使い心地を試せる体験版です。</p>
+          </div>
+        </div>
+
+        <div class="sec-label en">Specification</div>
+        <h3 class="sub-heading">仕様</h3>
+        <table class="spec">
+          <tbody>
+            <tr>
+              <th>技術スタック</th>
+              <td>
+                <div class="chips">
+                  <span class="chip">HTML / CSS / JavaScript</span>
+                  <span class="chip">Google Apps Script</span>
+                  <span class="chip">Googleドライブ</span>
+                  <span class="chip">Googleスプレッドシート</span>
+                  <span class="chip">Gemini API</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>管理できる項目</th>
+              <td>品名・メーカー・規格・JANコード（商品パッケージのバーコード番号）・現在庫数・発注ライン・保管場所・仕入先・カテゴリ・商品画像・メモなど（全15項目をスプレッドシートで管理）</td>
+            </tr>
+            <tr>
+              <th>動作環境・前提</th>
+              <td>PC・スマートフォンのモダンブラウザ（Chrome・Safariなどの最新版ブラウザ。アプリ本体は共有パスワードによる認証保護あり）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Concept</div>
+        <h2>スキャンとワンタップで回せる、小規模現場向けの備品・在庫管理</h2>
+        <p class="concept-copy">
+          店舗のレジ周りやオフィスの備品棚では、消耗品の残数確認やスプレッドシートへの手入力が負担になり、発注漏れが起きがちです。<span class="black">カメラでの読み取りとGoogleサービス連携を組み合わせることで、専用システムを導入しなくても現場ですぐに使い続けられる在庫管理環境を実現しました。</span>
+        </p>
+        <div class="grid4">
+          <div class="cell">
+            <span class="num en">01</span>
+            <h3>バーコード読取とGemini AI抽出で登録の手間を削減</h3>
+            <p>商品のJANコードをカメラや写真から読み取るだけで番号を自動入力できます。さらに商品パッケージを撮影すると、Gemini AIが品名・メーカー・規格を自動抽出するため、手入力の負担を大幅に減らせます。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">02</span>
+            <h3>GAS連携により専用サーバー不要・維持費を抑えて運用</h3>
+            <p>裏側の処理にGoogleの標準機能であるGASを採用しています。別途Webサーバーや外部データベースを契約しなくても、Googleアカウントがあれば小規模店舗やオフィス専用のWebアプリとして運用できます。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">03</span>
+            <h3>データは使い慣れたスプレッドシートとGoogleドライブに蓄積</h3>
+            <p>備品リストはGoogleスプレッドシートに、登録した商品画像はGoogleドライブに実ファイルとして保存されます。普段使っている環境のままデータを管理できるため、将来的な集計や引き継ぎも容易です。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">04</span>
+            <h3>共有パスワード認証と同時更新ロックによる安全なチーム運用</h3>
+            <p>チーム共有のパスワード認証により、第三者からのアクセスを防ぎながら複数メンバーで同じ在庫データを扱えます。PCで登録した備品を外出先や倉庫のスマートフォンから確認・更新することも可能です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="slab">
+      <div class="inner">
+        <div class="sec-label en">Features</div>
+        <h2>主な機能</h2>
+        <div class="feat">
+          <div>
+            <h3><span class="fnum en">1</span>要発注アラート＆絞り込み</h3>
+            <p>在庫数が発注ライン以下の備品には赤枠と要発注バッジを表示し、画面上部のサマリーからワンクリックで不足品だけを抽出できます。保管場所・仕入先・カテゴリ・在庫状態での絞り込みや、要発注を優先した並び替えにも対応しています。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">2</span>一覧でワンタップ棚卸</h3>
+            <p>詳細画面を開き直さなくても、一覧カード上の「−1 / +1」ボタンをタップするだけで現在庫数と最終確認日を即座に更新できます。忙しい業務の合間でもその場で棚卸が完了します。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">3</span>3ステップのスキャン登録</h3>
+            <p>「バーコード読み取り」「商品パッケージ撮影（AI抽出）」「備品・在庫情報入力」の3ステップで迷わず登録できます。公開デモ版でもカメラや写真からのバーコード解析と、AI抽出の体験フローをお試しいただけます。</p>
+          </div>
+          <div>
+            <h3><span class="fnum en">4</span>入力補助と誤操作防止</h3>
+            <p>登録済みの保管場所や仕入先を入力候補として自動表示し、表記ゆれを防ぎます。画像は自動で軽量圧縮し、削除時はドライブのゴミ箱へ移動して誤削除に備えるほか、同時更新時は順番待ち制御（ロック機能）でデータ競合を防ぎます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Links</div>
+        <h2>もっと詳しく</h2>
+        <div class="link-list">
+          <a class="cta" href="https://jnishina-co9.github.io/demo-supply-stock-app/" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">TRY IT</span>デモ画面を使ってみる</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta" href="https://note.com/co9_note/n/n6920755a274b" target="_blank" rel="noopener">
+            <span class="label"><span class="sub">NOTE</span>noteで記事を読む</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta cta--white" href="../about/contact.html">
+            <span class="label"><span class="sub">CONTACT</span>こんなツールが欲しい、を相談する</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="work-footer">
+    <p><small>&copy; 2026 深森呼吸 — SHINSHIN KOKYU</small></p>
+  </footer>
+
+</body>
+</html>
