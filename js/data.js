@@ -19,7 +19,7 @@
 //       (href不要。ja/enに title と body が必要。ページ遷移はしないが、
 //       →アイコンをクリックすると自身のcategoryでフィルター絞り込みが働く。
 //       他のカードと同様、絞り込み・ドラッグ並び替えの対象)
-// id命名規則: sol/art/gra/hnd/web/col + 3桁連番(例: sol015、col003)。
+// id命名規則: sol/art/gra/hnd/web/mov/col + 3桁連番(例: sol015、mov001、col003)。
 //       連番は各接頭辞の最大値+1をこのファイルから採番する。
 //       ただしabout系(profile/contact等)と各カテゴリのintroカード
 //       (solution-intro等)は連番の対象外で、意味の分かる名前のままでよい
@@ -28,6 +28,14 @@
 // ============================================================
 
 export const cards = [
+  {
+    id: "mov001",
+    category: "creation",
+    size: "s",
+    href: "works/mov001-life-short-movie.html",
+    ja: { title: "たった1枚の写真で描く、人生のAIショートムービー" },
+    en: { title: "A Life in Motion: Short AI Film Built from a Single Photo" },
+  },
   {
     id: "sol031",
     category: "solution",

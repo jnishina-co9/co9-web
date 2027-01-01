@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>たった1枚の写真で描く、人生のAIショートムービー | 深森呼吸</title>
+  <meta name="description" content="たった1枚の人物写真から年代別の姿を展開し、絵コンテ設計・動画・BGM・ナレーション生成からFFmpegによる最終編集までを2パターンで検証・制作したAIショートムービー作品集です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@400;600;700;800&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/work.css">
+  <script type="module" src="../js/lightbox.js"></script>
+  <style>
+    /* ============================================================
+       MOVIEテンプレ(作品紹介＋制作フロー・仕様)
+       - 背景は白で統一(ダークモード時はtokens.cssで自動反転)
+       - 直角基調(角丸はTOPピルと動画プレイヤー枠のみ)
+       ============================================================ */
+
+    body {
+      line-height: 1.8;
+    }
+
+    .en {
+      font-family: var(--font-accent);
+      letter-spacing: 0.12em;
+    }
+
+    .slab--white { background: var(--color-white); }
+
+    .sec-label {
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--color-black);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    .slab h2 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin: 0 0 40px;
+    }
+
+    .sub-heading {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 20px;
+    }
+
+    .hero p.lead {
+      font-size: 17px;
+      margin: 0 0 56px;
+    }
+
+    /* ===== 完成動画プレイヤー(2本縦積み) ===== */
+    .video-stack {
+      display: grid;
+      gap: 32px;
+    }
+
+    .mock-pc {
+      margin: 0;
+      width: 100%;
+      background: var(--color-white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(26, 26, 26, 0.10), 0 10px 28px rgba(26, 26, 26, 0.14);
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--divider-soft);
+    }
+
+    .mock-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--color-bg);
+    }
+
+    .mock-dot:nth-child(1) { background: var(--color-black); }
+    .mock-dot:nth-child(2) { background: var(--color-charcoal); }
+
+    .mock-url {
+      margin-left: 8px;
+      background: var(--color-bg);
+      color: var(--color-charcoal);
+      font-family: var(--font-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      padding: 3px 14px;
+      line-height: 1.6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--color-bg);
+    }
+
+    .yt-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .yt-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--color-charcoal);
+      border-top: 1px solid var(--divider-soft);
+    }
+
+    .yt-placeholder-badge {
+      font-family: var(--font-accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--color-black);
+      color: var(--color-white);
+      padding: 4px 14px;
+    }
+
+    .yt-placeholder-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .yt-placeholder-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-gray);
+    }
+
+    /* ===== Quick Summary ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 96px;
+    }
+
+    .about-card {
+      background: var(--color-white);
+      color: var(--color-charcoal);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 30px) clamp(22px, 4vw, 32px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px) rotate(-1.6deg) scale(1.02);
+    }
+
+    .about-grid > .about-card:nth-child(even):hover {
+      transform: translateY(-8px) rotate(1.6deg) scale(1.02);
+    }
+
+    .about-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .about-label {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-black);
+      margin: 0 0 12px;
+    }
+
+    .about-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.9;
+    }
+
+    .about-card p.project-name {
+      font-size: clamp(17px, 2.6vw, 21px);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* ===== 基本情報テーブル ===== */
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-white);
+    }
+    table.spec th, table.spec td {
+      border: 1px solid var(--color-charcoal);
+      padding: 15px 20px;
+      font-size: 15.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.spec th {
+      background: var(--color-bg);
+      font-weight: 700;
+      width: 26%;
+      white-space: nowrap;
+    }
+    table.spec .chip { border-radius: 0; }
+
+    /* ===== Comparison(2パターン比較) ===== */
+    .concept-copy {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.9;
+      margin: 0 0 40px;
+    }
+    .black { color: var(--color-black); }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--color-charcoal);
+      border-left: 1px solid var(--color-charcoal);
+    }
+    .grid4 .cell {
+      border-right: 1px solid var(--color-charcoal);
+      border-bottom: 1px solid var(--color-charcoal);
+      padding: 32px 26px;
+    }
+    .grid4 .num {
+      font-family: var(--font-accent);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--color-black);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .grid4 h3 { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+    .grid4 p { font-size: 15.5px; margin: 0 0 12px; }
+    .grid4 p:last-child { margin-bottom: 0; }
+
+    /* ===== 素材・絵コンテギャラリー ===== */
+    .origin-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .origin-stage .g-item {
+      aspect-ratio: 3 / 2;
+      border: 1px solid var(--divider-soft);
+    }
+
+    .origin-note {
+      border-left: 4px solid var(--color-black);
+      padding-left: 22px;
+    }
+
+    .origin-note h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .origin-note p {
+      font-size: 15.5px;
+      margin: 0;
+    }
+
+    .gallery-block + .gallery-block {
+      margin-top: 56px;
+    }
+
+    .gallery--ages {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .gallery--ages .g-item {
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--divider-soft);
+    }
+
+    .gallery--storyboards {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .gallery--storyboards .g-item {
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--divider-soft);
+    }
+
+    /* ===== Flow(縦ライン+単一列) ===== */
+    .steps {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 68px;
+      width: 1px;
+      background: var(--divider-strong);
+    }
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 24px 1fr;
+      align-items: start;
+      padding-bottom: 48px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step .step-num {
+      grid-column: 1;
+      font-family: var(--font-accent);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-black);
+      padding-top: 2px;
+    }
+    .step .step-marker {
+      position: absolute;
+      top: 9px;
+      left: 63px;
+      width: 10px;
+      height: 10px;
+      background: var(--color-charcoal);
+      transform: rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+    .step:hover .step-marker {
+      transform: rotate(45deg) scale(1.8);
+      background: var(--color-black);
+    }
+    .step .step-content {
+      grid-column: 3;
+      padding-left: 4px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step:hover .step-content {
+      transform: translate(10px, -6px);
+    }
+    .step h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+    .step p { font-size: 15.5px; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .step-marker, .step-content { transition: none; }
+    }
+
+    /* ===== Prompt & Craft(縦線リスト) ===== */
+    .why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .why > div { border-left: 4px solid var(--color-black); padding-left: 22px; }
+    .why h3 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+    .why p { font-size: 15.5px; margin: 0; }
+
+    /* ===== Links ===== */
+    .slab .link-list { max-width: 460px; }
+    .slab .cta { border-radius: 0; }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 560px) {
+      .grid4 { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; margin-bottom: 48px; }
+      .origin-stage { grid-template-columns: 1fr; gap: 20px; }
+      .gallery--ages { grid-template-columns: repeat(2, 1fr); }
+      .gallery--storyboards { grid-template-columns: 1fr; }
+      .mock-bar { padding: 9px 12px; }
+      table.spec th, table.spec td { display: block; width: 100%; border-top: none; }
+      table.spec tr:first-child th { border-top: 1px solid var(--color-charcoal); }
+      .hero p.lead { font-size: 15px; }
+      .step .step-num { font-size: 26px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="work-header">
+    <a class="work-logo" href="../index.html" aria-label="深森呼吸 ホーム">
+      <img src="../img/logo-co9.svg" alt="深森呼吸" width="857" height="336" loading="lazy">
+    </a>
+  </header>
+
+  <a class="totop" href="#top" aria-label="ページの先頭に戻る">
+    <span class="totop-label">TOP</span>
+    <span class="totop-arrow" aria-hidden="true">&#8594;</span>
+  </a>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="inner">
+        <div class="title-card">
+          <p class="eyebrow">Creation</p>
+          <h1>たった1枚の写真で描く、人生のAIショートムービー</h1>
+        </div>
+
+        <p class="lead">
+          たった1枚の写真から年代別の姿を展開し、人生を温かく振り返るAIショートムービーを制作しました。画像生成（年代別の人物写真・絵コンテ）から動画クリップ生成までのメインツールにはGoogle Flowを採用しています。<br>
+          制作にあたっては、Google Antigravity IDEでの構成・プロンプト設計をはじめ、Google Flow MusicやGoogle AI Studio、さらにPowerShellとFFmpegを連携させ、素材生成からテロップ・音量調整・最終結合まで一貫して仕上げました。
+        </p>
+
+        <div class="video-stack">
+          <figure class="mock-pc" aria-label="パターンA 完成動画（YouTube）">
+            <div class="mock-bar" aria-hidden="true">
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-url">パターン A｜年代順・家族の歩み（約86秒）</span>
+            </div>
+            <div class="yt-frame">
+              <iframe src="https://www.youtube.com/embed/mm5u7EPOYXE" title="パターンA：年代順でたどる人生の物語（約86秒）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </figure>
+
+          <figure class="mock-pc" aria-label="パターンB 完成動画（YouTube）">
+            <div class="mock-bar" aria-hidden="true">
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-url">パターン B｜現在75歳 × 過去の自分 共演（約80秒）</span>
+            </div>
+            <div class="yt-frame">
+              <iframe src="https://www.youtube.com/embed/x8TeXGNWzto" title="パターンB：現在の自分が見守り・共演する物語（約80秒）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK SUMMARY & SPECIFICATION -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Quick Summary</div>
+        <h2>概要</h2>
+        <div class="about-grid">
+          <div class="about-card about-card--wide">
+            <p class="about-label">Project</p>
+            <p class="project-name">たった1枚の写真で描く、人生のAIショートムービー</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Date</p>
+            <p>2026年12月</p>
+          </div>
+          <div class="about-card">
+            <p class="about-label">Tool</p>
+            <p>Google Flow（画像・動画生成）<br>Google Flow Music（BGM生成）<br>Google AI Studio（AIナレーション音声生成）<br>Google Antigravity IDE（設計・自動編集）</p>
+          </div>
+        </div>
+
+        <div class="sec-label en">Specification</div>
+        <h3 class="sub-heading">仕様</h3>
+        <table class="spec">
+          <tbody>
+            <tr>
+              <th>技術スタック</th>
+              <td>
+                <div class="chips">
+                  <span class="chip">Google Antigravity IDE</span>
+                  <span class="chip">Google Flow</span>
+                  <span class="chip">Google Flow Music</span>
+                  <span class="chip">Google AI Studio（Gemini 3.8 Flash TTS）</span>
+                  <span class="chip">PowerShell</span>
+                  <span class="chip">FFmpeg</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>動画規格・尺</th>
+              <td>1280×720（16:9・24fps）／ パターンA：約86秒（全9クリップ）・パターンB：約80秒（全11クリップ）</td>
+            </tr>
+            <tr>
+              <th>人物設定（検証用・架空）</th>
+              <td>佐藤 和子さん（1948年春生・75歳時点まで描写）。花と手芸が好きで、どの年代でも花柄が似合う温かな人物像として統一。</td>
+            </tr>
+            <tr>
+              <th>音声・テロップ構成</th>
+              <td>セリフなし（自然な笑顔・笑い声のみ）＋ BGM1曲（約75秒）＋ AIナレーション音声 ＋ 游明朝体・帯なし縁取り透過テロップ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Comparison</div>
+        <h2>2つの構成パターンの比較</h2>
+        <p class="concept-copy">
+          同じ1枚の大元写真と5つの年代イメージから出発し、<span class="black">「王道の年代順で家族の歩みを描くパターンA」</span>と、<span class="black">「75歳の自分が思い出の空間を歩き、過去の自分を見守り共演するパターンB」</span>の2種類の演出を比較制作しました。
+        </p>
+        <div class="grid4">
+          <div class="cell">
+            <span class="num en">パターン A</span>
+            <h3>年代順の人生ストーリー（約86秒）</h3>
+            <p>1948年の誕生から幼年期・20歳・結婚・子育て・45歳、そして孫と過ごす75歳までを時系列でたどる王道構成です。</p>
+            <p>全9クリップとナレーション7本を組み合わせ、家族との温かな出来事を自然につなぎながら、前向きで穏やかな余韻で締めくくっています。</p>
+          </div>
+          <div class="cell">
+            <span class="num en">パターン B</span>
+            <h3>現在の自分 × 過去の自分 共演（約80秒）</h3>
+            <p>現在の75歳の和子さんが思い出の庭や和室を歩き、過去の自分を見守り、要所では同じ画面で共演する構成です。</p>
+            <p>全11クリップとナレーション6本を用い、切り返し構図と2か所の同一フレーム共演によって記憶の中を旅するようなロードムービー感を出しています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS & STORYBOARD -->
+    <section class="slab">
+      <div class="inner">
+        <div class="sec-label en">Materials &amp; Storyboard</div>
+        <h2>元画像と絵コンテ設計</h2>
+
+        <div class="origin-stage">
+          <figure class="g-item">
+            <a class="g-link" href="../img/works/mov001/origin.webp">
+              <img src="../img/works/mov001/origin.webp" alt="すべての起点となった1枚の写真（花柄ベストを着て茶碗を持ち微笑むおばあちゃん）" width="1200" height="800" loading="lazy">
+            </a>
+            <figcaption>大元にした1枚の写真</figcaption>
+          </figure>
+          <div class="origin-note">
+            <h3>1枚の静止画から、人生の各時代を展開</h3>
+            <p>最初に用意したのは左の1枚のみです。この人物の顔立ちや温かな笑顔、花柄の雰囲気を手がかりに、赤ちゃん期から老年期まで5つの時代のポートレート写真を生成し、さらに映像設計図となる絵コンテシートを起こしました。</p>
+          </div>
+        </div>
+
+        <div class="gallery-block">
+          <h3 class="sub-heading">展開した年代別の人物写真（5枚）</h3>
+          <div class="gallery gallery--ages" aria-label="年代別の人物写真ギャラリー">
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/age01.webp">
+                <img src="../img/works/mov001/age01.webp" alt="赤ちゃん期（1948年春・花柄の産着を着た笑顔の赤ちゃん）" width="800" height="1000" loading="lazy">
+              </a>
+              <figcaption>1. 赤ちゃん期</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/age02.webp">
+                <img src="../img/works/mov001/age02.webp" alt="幼年期（5歳・花柄ワンピースと髪リボンの少女）" width="800" height="1000" loading="lazy">
+              </a>
+              <figcaption>2. 幼年期（5歳）</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/age03.webp">
+                <img src="../img/works/mov001/age03.webp" alt="青年期（20歳・花柄着物を着た明るい笑顔の女性）" width="800" height="1000" loading="lazy">
+              </a>
+              <figcaption>3. 青年期（20歳）</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/age04.webp">
+                <img src="../img/works/mov001/age04.webp" alt="壮年期（45歳・花柄ブラウスの気品ある女性）" width="800" height="1000" loading="lazy">
+              </a>
+              <figcaption>4. 壮年期（45歳）</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/age05.webp">
+                <img src="../img/works/mov001/age05.webp" alt="老年期（75歳・丸眼鏡と銀髪、花柄ベストの穏やかな笑顔）" width="800" height="1000" loading="lazy">
+              </a>
+              <figcaption>5. 老年期（75歳）</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery-block">
+          <h3 class="sub-heading">絵コンテシート（パターンB）</h3>
+          <div class="gallery gallery--storyboards" aria-label="絵コンテシートギャラリー">
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/storyboard-b1.webp">
+                <img src="../img/works/mov001/storyboard-b1.webp" alt="パターンB 絵コンテシート1（パネル01〜06：導入・縁側の見守り・赤ちゃん期・幼年期）" width="1600" height="900" loading="lazy">
+              </a>
+              <figcaption>パターンB シート1：導入〜幼年期</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/storyboard-b2.webp">
+                <img src="../img/works/mov001/storyboard-b2.webp" alt="パターンB 絵コンテシート2（パネル07〜12：木陰の見守り・20歳との共演①・45歳との共演②）" width="1600" height="900" loading="lazy">
+              </a>
+              <figcaption>パターンB シート2：青年期・壮年期の共演</figcaption>
+            </figure>
+            <figure class="g-item">
+              <a class="g-link" href="../img/works/mov001/storyboard-b3.webp">
+                <img src="../img/works/mov001/storyboard-b3.webp" alt="パターンB 絵コンテシート3（パネル13〜18：光のバトンタッチ・老年期・結び）" width="1600" height="900" loading="lazy">
+              </a>
+              <figcaption>パターンB シート3：老年期〜結び</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTION FLOW -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Production Flow</div>
+        <h2>制作手順と使用ツール</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num en">01</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>1枚の写真から年代別ポートレートを5枚制作</h3>
+              <p>大元の笑顔の写真1枚をもとに、花柄の衣装や面影の一貫性を保ちながら、赤ちゃん期・幼年期（5歳）・青年期（20歳）・壮年期（45歳）・老年期（75歳）の5枚の静止画を用意しました。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">02</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>構成・絵コンテ設計 ＆ プロンプト作成</h3>
+              <p>Google Antigravity IDE上で、パターンA・Bそれぞれのタイムライン設計図を作成し、人物の同一性・色調・構図破綻を抑える英語プロンプトとナレーション原稿を設計しました。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">03</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>絵コンテシート・動画クリップの生成</h3>
+              <p>年代別写真を参照画像としてGoogle Flow（16:9）で絵コンテシートと家族シーン画像を生成。切り出したコマを開始・終了フレームに指定して、各シーンの動画クリップ生成と延長を行いました。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">04</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>BGM・AIナレーション音声の生成</h3>
+              <p>Google Flow Musicで温かな長調のインストBGM（約75秒）を生成し、Google AI Studioの音声合成モデルGemini 3.8 Flash TTSで穏やかな語り口の日本語ナレーションを1文ずつ収録しました。</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num en">05</span>
+            <span class="step-marker" aria-hidden="true"></span>
+            <div class="step-content">
+              <h3>切り出し・透過テロップ作成・最終合成</h3>
+              <p>Google Antigravity IDE上でPowerShellとFFmpegを使い、絵コンテ切り出し、游明朝体の帯なし縁取り透過テロップ生成、720p解像度統一、クロスディゾルブ結合、ナレーション中にBGMを下げるダッキング処理までを自動実行して書き出しました。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROMPT & CRAFT -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Prompt &amp; Craft</div>
+        <h2>プロンプトの方向性と制作上の工夫</h2>
+        <div class="why">
+          <div>
+            <h3>色調で時間を分ける指示の方向性</h3>
+            <p>パターンBではプロンプト上で「現在（75歳）＝鮮やかな自然フルカラー」「過去（赤ちゃん〜45歳）＝モノクロまたは淡いセピア」と明確に指定し、同じ人物が異なる時間軸にいることが視覚的にすぐ分かるよう設計しました。</p>
+          </div>
+          <div>
+            <h3>「後ろ姿・横顔」で顔混ざりと祖母孫見えを回避</h3>
+            <p>同一画面に2つの年代を登場させると、AI特有の「顔が混ざる現象」や「祖母と孫に見えてしまう違和感」が起きがちです。75歳を手前の後ろ姿や横顔のみに限定し、過去の自分だけを正面笑顔にすることで破綻を抑えました。</p>
+          </div>
+          <div>
+            <h3>つなぎ目の揺れ・背景変形の解消</h3>
+            <p>同一構図で次クリップにつなぐと生じる不自然な揺れや家の形の変形を防ぐため、終了フレーム指定の解除や重複区間の開始・終了秒数の調整を行い、0.5〜0.7秒のクロスディゾルブ（重なりフェード）で滑らかに接続しました。</p>
+          </div>
+          <div>
+            <h3>日本語テロップと音声バランスの自動仕上げ</h3>
+            <p>AI動画側の文字入れは禁止し、PowerShellの描画機能で游明朝体・漢数字縦書きの透過PNGを作成。さらにFFmpegでBGMテンポを動画尺に合わせ、ナレーション再生中だけBGMが自然に下がる調整を加えています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="slab slab--white">
+      <div class="inner">
+        <div class="sec-label en">Links</div>
+        <h2>もっと詳しく</h2>
+        <div class="link-list">
+          <!-- TODO: note記事公開後にURLを設定 -->
+          <a class="cta" href="#">
+            <span class="label"><span class="sub">NOTE</span>noteで記事を読む（準備中）</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta cta--white" href="../about/contact.html">
+            <span class="label"><span class="sub">CONTACT</span>こんな制作・ご提案を相談する</span>
+            <span class="circle" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="work-footer">
+    <p><small>&copy; 2026 深森呼吸 — SHINSHIN KOKYU</small></p>
+  </footer>
+
+</body>
+</html>
